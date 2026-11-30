@@ -5,9 +5,6 @@
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
-  __structuredAttrs = true;
-  strictDeps = true;
-
   pname = "dhcpdoctor";
   version = "1.0.0";
   format = "pyproject";

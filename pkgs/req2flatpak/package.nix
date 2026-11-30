@@ -5,9 +5,6 @@
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
-  __structuredAttrs = true;
-  strictDeps = true;
-
   pname = "req2flatpak";
   version = "0.3.2";
   format = "pyproject";
