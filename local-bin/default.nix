@@ -92,21 +92,6 @@ let
             '';
           });
 
-          aws-lc =
-            if (isStatic && lib.versionAtLeast lib.version "26.11pre") then
-              # fails to build since https://github.com/NixOS/nixpkgs/pull/581545
-              (prev.aws-lc.override { go = prev.pkgsBuildBuild.go; }).overrideAttrs (oa: {
-                env = (oa.env or { }) // {
-                  CGO_ENABLED = 0;
-                };
-              })
-            else
-              prev.aws-lc;
-
-          zellij-unwrapped = prev.zellij-unwrapped.overrideAttrs (oa: {
-            postFixup = lib.optionalString (!isStatic) oa.postFixup;
-          });
-
           lesspipe' = prev.stdenv.mkDerivation {
             name = prev.lesspipe.name;
             src = prev.lesspipe.src;
