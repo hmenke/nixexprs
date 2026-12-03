@@ -233,20 +233,23 @@ let
     name = "local-share";
     paths =
       let
-        derivations = lib.lists.flatten (
-          lib.mapAttrsToList (
-            _: path: lib.mapAttrsToList (drvPath: _: (import drvPath).all) (builtins.getContext path)
-          ) (binaries // scripts)
+        drvPaths = lib.unique (
+          lib.concatMap (path: lib.attrNames (builtins.getContext path)) (
+            lib.attrValues (binaries // scripts)
+          )
         );
+        drvName = drvPath: lib.head (builtins.match "[^-]*-(.*)\\.drv" (baseNameOf drvPath));
+        derivations = lib.concatMap (
+          drvPath: map (drv: drv // { name = drvName drvPath; }) (import drvPath).all
+        ) drvPaths;
         versions = pkgs.writeTextFile {
           name = "package-versions";
           destination = "/share/nixexprs/package-versions";
           text =
-            lib.pipe derivations [
-              (map (drv: drv.name))
+            lib.pipe drvPaths [
+              (map drvName)
               (lib.sort builtins.lessThan)
               (lib.unique)
-              (lib.filter (row: row != "")) # fuse2fs returns empty string for some reason
               (lib.concatStringsSep "\n")
               (lib.replaceStrings [ "-static-x86_64-unknown-linux-musl" ] [ "" ])
             ]
