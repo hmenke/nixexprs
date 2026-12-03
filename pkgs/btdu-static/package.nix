@@ -6,7 +6,7 @@ let
   src =
     fetchTarball
       #"https://github.com/CyberShadow/btdu/archive/refs/tags/v${version}.tar.gz";
-      "https://github.com/CyberShadow/btdu/archive/aaace08cb44d4b9fc0f92cbc853ec0dc6d5a749c.tar.gz";
+      "https://github.com/CyberShadow/btdu/archive/0cad9996811fecd546c4f3bc2a71e20e3e1a6d55.tar.gz";
   flake = import "${src}/flake.nix";
   self = null;
   nixpkgs = {
