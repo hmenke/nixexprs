@@ -11,17 +11,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   strictDeps = true;
 
   pname = "pkgcheck";
-  version = "4.1.2_2026-10-07";
+  version = "4.1.3_2026-11-13";
 
   src = fetchFromGitea {
     domain = "codeberg.org";
     owner = "ManfredLotz";
     repo = "pkgcheck";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-tL+0YHSC1wq9qi5lEKm6Cy4FwwuinUM8/UuRZiAy/xc=";
+    hash = "sha256-QnNSTWj3QZP1dKE4vl+Q5IXELD4lfoZCXIKSj8mHK/4=";
   };
 
-  cargoHash = "sha256-Be+jESYIqXX9/hHLGII/T/NOEOkILpSpyywCRGC+kcA=";
+  cargoHash = "sha256-hL/Kwn4tbIDSIEy5lBxKWl2nJMF/E5zAVR6hWZuqULo=";
 
   nativeBuildInputs = [
     pkg-config
