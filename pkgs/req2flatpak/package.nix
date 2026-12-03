@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "req2flatpak";
-  version = "0.3.2";
+  version = "0.4.0";
   format = "pyproject";
 
   src = fetchFromGitHub {
     owner = "johannesjh";
     repo = "req2flatpak";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-VvrjknnihL11BgqnwK9IE42iEChJWXfe2L0ayTc99nU=";
+    hash = "sha256-noeynnUNp2oNVbLqagfmotDPnbpgY1EtkK5PqgltXNs=";
   };
 
   nativeBuildInputs = [ python3.pkgs.poetry-core ];
