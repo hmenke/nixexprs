@@ -45,6 +45,7 @@ jobs:
           dhcpdoctor
           findent-octopus --version=branch
           git-filter-repo
+          lemonade --version=branch
           pandoc-bin --version-regex \"^([0-9].*)\"
           pkgcheck
           prometheus-slurm-exporter
