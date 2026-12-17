@@ -5,11 +5,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "pandoc-bin";
-  version = "3.14";
+  version = "3.15";
 
   src = fetchurl {
     url = "https://github.com/jgm/pandoc/releases/download/${finalAttrs.version}/pandoc-${finalAttrs.version}-linux-amd64.tar.gz";
-    hash = "sha256-xfRyDN77P3vcXQcgLvV5/u8NE3B3PIc4BN2P2qjE8bg=";
+    hash = "sha256-sblSzwBYFxPZFB9XGxhVvED8dmBh6pflG7pvSO+g3aw=";
   };
 
   phases = [
