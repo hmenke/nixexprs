@@ -203,6 +203,8 @@ let
     restic = "${goLinkStatic pkgs.restic { }}/bin/.restic-wrapped";
     rg = "${pkgsStatic.ripgrep}/bin/rg";
     rga = "${pkgsStatic.ripgrep-all}/bin/rga";
+    rga-fzf = "${pkgsStatic.ripgrep-all}/bin/rga-fzf";
+    rga-fzf-open = "${pkgsStatic.ripgrep-all}/bin/rga-fzf-open";
     rga-preproc = "${pkgsStatic.ripgrep-all}/bin/rga-preproc";
     rmz = "${pkgsStatic.fuc}/bin/rmz";
     ruff = "${pkgsStatic.ruff}/bin/ruff";
