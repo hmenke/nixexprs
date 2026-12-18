@@ -92,6 +92,13 @@ let
             '';
           });
 
+          sccache = prev.sccache.overrideAttrs (oa: {
+            checkFlags = (oa.checkFlags or []) ++ lib.optionals isStatic [
+              # ldd failed on a non-ET_EXEC elf
+              "--skip=compiler::rust::test_toolchain_package_through_symlinked_libdir"
+            ];
+          });
+
           lesspipe' = prev.stdenv.mkDerivation {
             name = prev.lesspipe.name;
             src = prev.lesspipe.src;
